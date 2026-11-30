@@ -147,19 +147,23 @@
     return new Promise((resolve) => {
       choices.className = '';
       choices.replaceChildren();
-      let tries = 0;
+      let tries = 0, busy = false;
       shuffled(item.options.length).forEach((i) => {
         const o = item.options[i];
         const b = el('button', 'pbtn opt', o.label);
         b.type = 'button';
-        b.addEventListener('click', () => {
-          if (b.disabled) return;
+        b.addEventListener('click', async () => {
+          if (b.disabled || busy) return;
+          busy = true;
+          // Options with a `full` text show it first (tap to continue), then the reply.
+          if (o.full) { Snd.select(); await type(o.full, { speed: 20 }); await waitTap(); }
           if (i === item.correct) { Snd.select(); choices.replaceChildren(); resolve({ idx: i, tries }); return; }
           tries++;
           b.disabled = true;
           b.classList.add('wrong');
           Snd.dodge();
           type(o.wrong || pick(C.wrongLines), { speed: 16 });
+          busy = false;
         });
         choices.append(b);
       });
