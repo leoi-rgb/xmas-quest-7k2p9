@@ -12,6 +12,7 @@ window.Scenery = (() => {
   let P = 2, W = 0, H = 0, horizon = 0, lakeB = 0, timer = null, frame = 0;
   let skyC, cityC, cloudC, auroraC, vignetteC;
   let moon, stars, wins, beacons, wheel, flakesFar, flakesNear, bulbs, wire, confetti = [];
+  let cast = null;   // Annie and Sandy, who stroll back and forth in front of the bus
 
   // ----------------------------------------------------------- tiny helpers
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -359,11 +360,19 @@ window.Scenery = (() => {
 
     // Annie (big curls, red dress) and Sandy: drawn 2x and nearer the viewer than the bus. On wide screens they
     // stand in the clear strip right of the music player; on phones just above it.
+    // They are not baked in: draw() animates them live, strolling back and forth with Sandy trotting beside her.
     const wide = P === 3;
     const ax = Math.floor(W * 0.84);
     const nearGb = (x) => gy(x) + (wide ? 30 : 1);
-    scaled(g, 2, 24, 22, 12, 20, ax, nearGb(ax), (og, cx, gb) => annie(og, cx, gb));
-    scaled(g, 2, 16, 12, 8, 10, ax + 21, nearGb(ax + 21) + 1, (og, cx, gb) => sandy(og, cx, gb));
+    const mkFrame = (w, h, fn) => { const oc = document.createElement('canvas'); oc.width = w; oc.height = h; fn(oc.getContext('2d')); return oc; };
+    cast = {
+      s: 2, gb: nearGb,
+      minX: Math.floor(W * (wide ? 0.83 : 0.34)), maxX: W - 34,
+      x: ax, dir: -1, pause: 0, step: 0,
+      annie: [0, 1].map((f) => mkFrame(24, 22, (og) => annie(og, 12, 20, f))),
+      sandy: [0, 1].map((f) => mkFrame(16, 12, (og) => sandy(og, 8, 10, f))),
+    };
+    cast.x = Math.min(cast.maxX, Math.max(cast.minX, ax));
     // A snowman keeping watch.
     const sx = Math.floor(W * (wide ? 0.78 : 0.7));
     scaled(g, 2, 24, 30, 12, 28, sx, gy(sx) + 3, (og, cx, gb) => snowman(og, cx, gb));
@@ -451,9 +460,14 @@ window.Scenery = (() => {
   const shadow = (g, cx, gb, rx) => { g.fillStyle = 'rgba(40,70,110,0.35)'; g.beginPath(); g.ellipse(cx, gb, rx, 1.6, 0, 0, Math.PI * 2); g.fill(); };
 
   // Annie from the 2014 film: big natural curls, red dress, white collar. cx = centre, gb = ground.
-  function annie(g, cx, gb) {
+  function annie(g, cx, gb, f = 0) {
     shadow(g, cx, gb, 7);
-    art(g, cx - 5, gb - 17, [
+    // Frame 0: feet apart. Frame 1: feet together and a little hop, so alternating them reads as walking.
+    const legs = f
+      ? ['...SS.SS...', '...WW.WW...', '...BB.BB...']
+      : ['.SS.....SS.', '.WW.....WW.', '.BB.....BB.'];
+    const dy = f ? -1 : 0;
+    art(g, cx - 5, gb - 17 + dy, [
       '...RRwRR...',
       '.RRrRRRrRR.',
       'RrRRRRRRRrR',
@@ -468,25 +482,53 @@ window.Scenery = (() => {
       '.SDDDDDDDS.',
       '..DDDDDDD..',
       '.DDDDDDDDD.',
-      '..SS...SS..',
-      '..WW...WW..',
-      '..BB...BB..',
+      ...legs,
     ], { R: '#2e1b12', r: '#150b07', w: '#f4faff', S: '#8d5b3d', e: '#0d0806', m: '#5a2a28', W: '#ffffff', D: '#e03040', B: '#17120d' });
-    rc(g, cx - 3, gb - 15, 2, 1, '#f4faff'); rc(g, cx + 2, gb - 14, 1, 1, '#f4faff');   // snowflakes caught in her curls
+    rc(g, cx - 3, gb - 15 + dy, 2, 1, '#f4faff'); rc(g, cx + 2, gb - 14 + dy, 1, 1, '#f4faff');   // snowflakes caught in her curls
   }
 
   // Sandy, her shaggy dog, facing her.
-  function sandy(g, cx, gb) {
+  function sandy(g, cx, gb, f = 0) {
     shadow(g, cx, gb, 5);
-    art(g, cx - 4, gb - 6, [
-      'kk.....t',
-      'kkOOOOtt',
-      'neOOOOOO',
-      '.OOOOOOO',
-      '.O.O.O.O',
-      '.o.o.o.o',
-    ], { k: '#a86a22', O: '#e2a04a', o: '#c9822d', t: '#e2a04a', n: '#17120d', e: '#17120d' });
-    rc(g, cx, gb - 7, 3, 1, '#f4faff');   // snow on his back
+    // Frame 0: tail up, legs as drawn. Frame 1: tail wagging down, legs swapped, and a little hop.
+    const rows = f
+      ? ['kk......', 'kkOOOOOt', 'neOOOOOt', '.OOOOOOO', 'O.O.O.O.', 'o.o.o.o.']
+      : ['kk.....t', 'kkOOOOtt', 'neOOOOOO', '.OOOOOOO', '.O.O.O.O', '.o.o.o.o'];
+    const dy = f ? -1 : 0;
+    art(g, cx - 4, gb - 6 + dy, rows, { k: '#a86a22', O: '#e2a04a', o: '#c9822d', t: '#e2a04a', n: '#17120d', e: '#17120d' });
+    rc(g, cx, gb - 7 + dy, 3, 1, '#f4faff');   // snow on his back
+  }
+
+  // Annie and Sandy stroll back and forth in front of the bus; they stop at each end for a few seconds.
+  // Sandy trots beside her and faces the way they are heading.
+  function drawCast(g) {
+    const c = cast;
+    if (!reduced) {
+      if (c.pause > 0) c.pause--;
+      else {
+        c.x += c.dir * 0.4;
+        if (c.x <= c.minX) { c.x = c.minX; c.dir = 1; c.pause = 45; }
+        else if (c.x >= c.maxX) { c.x = c.maxX; c.dir = -1; c.pause = 45; }
+      }
+      c.step++;
+    }
+    const moving = !reduced && c.pause <= 0;
+    const af = reduced ? 0 : moving ? (c.step >> 2) & 1 : (c.step >> 3) & 1;   // walking feet / idle sway
+    const sf = reduced ? 0 : moving ? (c.step >> 1) & 1 : (c.step >> 2) & 1;   // trot / tail wag
+    const s = c.s, x = Math.round(c.x);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(c.annie[af], x - 12 * s, c.gb(x) - 20 * s, 24 * s, 22 * s);
+    const dx = x + 21;
+    const x0 = dx - 8 * s, y0 = c.gb(dx) + 1 - 10 * s;
+    if (c.dir > 0) {   // heading right: Sandy turns around
+      g.save();
+      g.translate(x0 + 16 * s, y0);
+      g.scale(-1, 1);
+      g.drawImage(c.sandy[sf], 0, 0, 16 * s, 12 * s);
+      g.restore();
+    } else {
+      g.drawImage(c.sandy[sf], x0, y0, 16 * s, 12 * s);
+    }
   }
 
   // Snowman with a top hat, red scarf, carrot nose and stick arms.
@@ -558,6 +600,7 @@ window.Scenery = (() => {
     g.drawImage(cloudC, W - off, 0);
 
     g.drawImage(cityC, 0, 0);
+    if (cast) drawCast(g);
 
     for (const w of wins) {
       if (!w.tw || reduced) continue;
