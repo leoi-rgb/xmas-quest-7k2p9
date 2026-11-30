@@ -366,7 +366,7 @@ window.Scenery = (() => {
     scaled(g, 2, 16, 12, 8, 10, ax + 21, nearGb(ax + 21) + 1, (og, cx, gb) => sandy(og, cx, gb));
     // A snowman keeping watch.
     const sx = Math.floor(W * (wide ? 0.78 : 0.7));
-    snowman(g, sx, gy(sx) + 3);
+    scaled(g, 2, 24, 30, 12, 28, sx, gy(sx) + 3, (og, cx, gb) => snowman(og, cx, gb));
 
     const bird = window.Sprites && window.Sprites.cardinalRaw && window.Sprites.cardinalRaw();
     if (bird) {
