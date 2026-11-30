@@ -347,6 +347,10 @@ window.Scenery = (() => {
     rc(g, lx - 1, lb - 23, 3, 2, '#ffe2a0'); rc(g, lx - 2, lb - 22, 5, 1, 'rgba(255,226,160,0.55)');
     rc(g, lx - 6, lb - 1, 13, 2, 'rgba(255,230,170,0.5)');
 
+    // A Lagos danfo (yellow minibus) parked in the snow, a long way from home.
+    const dbx = Math.floor(W * 0.33);
+    danfo(g, dbx, gy(dbx + 17) + 3 - 17);   // same depth as the lamp post, so the UI panels don't hide it
+
     const bird = window.Sprites && window.Sprites.cardinalRaw && window.Sprites.cardinalRaw();
     if (bird) {
       const bx = Math.floor(W * 0.05) - 6, by = gy(W * 0.05) + 14 - Math.floor(H * 0.17) + Math.floor(H * 0.04);
@@ -354,6 +358,62 @@ window.Scenery = (() => {
       g.drawImage(bird, bx, by);
       rc(g, bx + 5, by + 2, 6, 1, '#e6f2ff');
     }
+  }
+
+  // Yellow danfo with its black stripe, facing right, roof and sills buried in snow.
+  // bx = left edge, ty = top of the snow cap; the tyres touch the ground at ty + 17.
+  function danfo(g, bx, ty) {
+    const w = 34, cw = 28;
+    const Y = '#f6c21a', Yd = '#c99410', K = '#17120d', GL = '#35546f', SN = '#f4faff', SH = '#c9ddf0';
+    // Soft shadow on the snow.
+    g.fillStyle = 'rgba(40,70,110,0.4)';
+    g.beginPath(); g.ellipse(bx + w / 2, ty + 17, w * 0.62, 2.6, 0, 0, Math.PI * 2); g.fill();
+    // Headlight glow spilling over the snow.
+    for (let r = 4; r > 0; r--) {
+      g.fillStyle = `rgba(255,236,170,${0.05 + (4 - r) * 0.02})`;
+      g.beginPath(); g.ellipse(bx + w + 5, ty + 15, r * 4, r * 1.2, 0, 0, Math.PI * 2); g.fill();
+    }
+    // Cabin: its right edge slopes forward as the windscreen.
+    for (let r = 0; r < 6; r++) rc(g, bx, ty + 3 + r, cw + r, 1, Y);
+    // Lower body and hood.
+    rc(g, bx, ty + 9, w, 6, Y);
+    rc(g, bx, ty + 14, w, 1, Yd);
+    rc(g, bx, ty + 11, w, 2, K);                    // the danfo stripe
+    rc(g, bx + 12, ty + 3, 1, 12, Yd);              // door seam
+    // Side windows; two have the interior light on.
+    for (let i = 0; i < 4; i++) {
+      const wx = bx + 2 + i * 6;
+      rc(g, wx, ty + 4, 5, 4, GL);
+      rc(g, wx, ty + 4, 5, 1, '#5f8fb3');
+      if (i === 1 || i === 3) rc(g, wx, ty + 7, 5, 1, '#ffcf6b');
+    }
+    rc(g, bx + 26, ty + 4, 2, 4, GL);               // door window
+    for (let r = 1; r < 6; r++) rc(g, bx + cw - 1 + r, ty + 3 + r, 1, 1, '#8dc0e0'); // windscreen glint
+    rc(g, bx + cw, ty + 4, 1, 1, GL); rc(g, bx + cw + 1, ty + 5, 1, 1, GL);
+    // Nigerian flag sticker, tail light, headlight, bumper.
+    rc(g, bx + 3, ty + 9, 1, 2, '#1f9d55'); rc(g, bx + 4, ty + 9, 1, 2, '#ffffff'); rc(g, bx + 5, ty + 9, 1, 2, '#1f9d55');
+    rc(g, bx, ty + 9, 1, 2, '#e0313f');
+    rc(g, bx + w - 2, ty + 9, 2, 2, '#fff1b8');
+    rc(g, bx + w - 5, ty + 14, 5, 1, '#aeb7c2');
+    // Tyres, half buried.
+    for (const wx of [bx + 5, bx + w - 10]) {
+      rc(g, wx, ty + 14, 5, 3, '#0b0b0f');
+      rc(g, wx + 1, ty + 13, 3, 1, '#0b0b0f');
+      rc(g, wx + 2, ty + 15, 1, 1, '#6b7280');
+    }
+    // Snow: thick roof cap with a lumpy luggage pile, ice on the sills, hood and drifts.
+    rc(g, bx - 1, ty + 2, cw + 2, 1, SH);
+    rc(g, bx, ty + 1, cw, 1, SN);
+    rc(g, bx + 2, ty, cw - 6, 1, SN);
+    rc(g, bx + 8, ty - 2, 9, 2, SN); rc(g, bx + 10, ty - 3, 5, 1, SN); rc(g, bx + 8, ty - 1, 1, 1, SH);
+    for (let x = bx + 1; x < bx + cw; x += 3) rc(g, x, ty + 3, 1, 1 + (x % 2), '#dcebf8');   // icicles
+    for (let x = bx + 2; x < bx + 25; x++) if (x % 6 !== 1) rc(g, x, ty + 8, 1, 1, SN);        // sills
+    rc(g, bx + cw, ty + 9, w - cw - 3, 1, SN);                                                 // hood
+    rc(g, bx + cw + 1, ty + 8, 2, 1, SH);
+    for (const x of [bx + 8, bx + 15, bx + 21]) rc(g, x, ty + 9, 2, 1, SN);                    // side streaks
+    rc(g, bx - 2, ty + 16, w + 4, 1, '#e6f2ff');
+    rc(g, bx - 1, ty + 15, 6, 1, '#e6f2ff'); rc(g, bx + w - 8, ty + 15, 6, 1, '#e6f2ff');
+    rc(g, bx + w + 1, ty + 16, 5, 1, '#dcebf8');
   }
 
   function buildSnow(rand) {
