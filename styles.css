@@ -335,3 +335,5 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .lyric .eq2 i:nth-child(3) { animation-delay: -.33s; }
 .lyric .ltxt { font-size: 23px; line-height: 1; color: #ffd9e8; font-style: italic; }
 .lyric .lsrc { font: 6px var(--display); color: #7fe3ff; margin-top: 4px; letter-spacing: 1px; }
+
+.title .for b { font-size: 14px; letter-spacing: 1px; text-shadow: 2px 2px 0 #000; }

@@ -269,7 +269,8 @@
     const h1 = el('h1');
     C.titleLines.forEach((l, i) => { if (i) h1.append(document.createElement('br')); h1.append(l); });
     const sub = el('p', 'for');
-    sub.append('A QUEST FOR ', Object.assign(el('b'), { textContent: fill('{real}').toUpperCase() }));
+    sub.append(fill(C.titleSub || 'a quest for').toUpperCase(), document.createElement('br'),
+      Object.assign(el('b'), { textContent: fill(C.titleName || '{real}').toUpperCase() }));
     const art = el('div', 'postcard');
     art.append(Sp.bench(innerHeight < 740 ? 3 : 4));
     const items = el('div', 'items');

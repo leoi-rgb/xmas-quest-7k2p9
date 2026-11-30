@@ -10,6 +10,8 @@ window.CONFIG = {
   fromName: 'Agu',                 // what she calls him; shown on the music player
 
   titleLines: ['A CHRISTMAS', 'QUEST'],
+  titleSub: 'for one fine gyal, no pimple',     // small line under the title
+  titleName: 'Amarachii',                       // her name on the title screen
 
   // How the two of you look in the pixel art. TODO: match real skin, hair and coats.
   looks: {
@@ -31,18 +33,16 @@ window.CONFIG = {
   },
 
   // ---- The story, shown as a pixel storybook before the game ---------------
-  // Draft from Agu's outline. Edit any page; each string is one tap-to-turn page.
+  // The story, in Pidgin, from Agu's own wording. Edit any page; each string is one tap-to-turn page.
   story: {
     title: 'OUR STORY',
     pages: [
-      "Once upon a time, there was one young, handsome, chocolate-skinned guy from Tanzania. 6'4\", in case you were wondering.",
-      "One day he laid his eyes on a 5'3\" brown-eyes Igbo girl from Lagos, Nigeria. (Yes, like the song.)",
-      'He wanted to ask her out. He just was not very sure how.',
-      'Now he is finally ready. He is trying to be sneaky about it... but he blushes every single time he sees her.',
-      'Here is the funny part. They both come from warm places. Snow? Barely met it.',
-      'But they both LOVE Christmas. The lights, the music, the whole beautiful idea of it.',
-      'So Agu made a mini quiz to see if they are compatible for a Christmas date. Compatible. Very compatible. Maybe even extremely compatible.',
-      'Turn the page, {name}. Let us find out.',
+      "Once upon a time, say one fine 6'4\" guy (in case you are wondering) from Kilimanjaro, Tanzania, laid his eyes on Lagos' finest...",
+      "...5'9\" (abi?) brown-eyes Igbo girl. And all he fit think of na: A hụrụ m gị n'anya.",
+      "Time flew, but him love no fly. (How be dat possible naw?) Always dey time am: when and how to ask her out.",
+      "Now Christmas dey around the corner. (Somebody's fav holiday.) Time for nice hot chocolate. (Fav too, abi?) The aesthetic, the music, the whole idea of am.",
+      "So Agu cook one mini quiz, to see if una compatible, or extra compatible, or even extremely compatible.",
+      "Turn the page, {name}. Make we see wetin go happen.",
     ],
   },
 
