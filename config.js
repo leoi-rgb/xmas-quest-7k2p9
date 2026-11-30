@@ -119,8 +119,8 @@ window.CONFIG = {
         { animal: 'cat', mood: 'judge',  fur: '#e9a35a', top: 'ME WHEN YOU SAY',   bottom: '"SORRY" AGAIN',        reaction: 'We say sorry SO many times. Sorry. (See?)' },
         { animal: 'cat', mood: 'scream', fur: '#8c93a6', top: 'US AFTER WATCHING', bottom: 'OBSESSION',            reaction: 'NO NO NOOOO. We are still not over it.' },
         { animal: 'cat', mood: 'happy',  fur: '#f1c27d', top: 'ME WHEN',           bottom: 'KELEBU PLAYS',         reaction: 'KELEBU! Instant dance party. Every time.' },
-        // TODO: placeholder. Replace with your 4th meme (any animal: 'cat' or 'dog'; mood: judge | scream | happy for cats, happy | derp for dogs).
-        { animal: 'dog', mood: 'derp',   fur: '#e8d3a8', top: 'MY BRAIN AT',       bottom: 'THE AIRPORT',          reaction: 'Fully derp. Fully us.' },
+        // Moods: cats = judge | scream | happy, dogs = happy | derp. 'animal' is 'cat' or 'dog'.
+        { animal: 'dog', mood: 'derp',   fur: '#e8d3a8', top: 'WE ARE',            bottom: 'FUNNY WEIRD',          reaction: 'Funny weird. The best kind. Never change.' },
       ],
     },
     {
