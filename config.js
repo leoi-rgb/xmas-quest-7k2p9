@@ -68,9 +68,9 @@ window.CONFIG = {
       correct: 0,
       options: [
         { label: 'J. Cole',        reaction: 'J. COLE! Obviously. Take notes, {nick}.' },
-        { label: 'Burna Boy',      wrong: 'Great taste. Wrong answer.' },
-        { label: 'Drake',          wrong: 'Not even close. Rude.' },
-        { label: 'Kendrick Lamar', wrong: 'A legend, but not number one.' },
+        { label: 'Burna Boy',      wrong: "He is lowk fire but ain't he cancelled naww" },
+        { label: 'Drake',          wrong: 'You gotta be kidding abegg oo' },
+        { label: 'Kendrick Lamar', wrong: "He's aighttt, not number one tho" },
       ],
     },
     {
@@ -78,9 +78,9 @@ window.CONFIG = {
       correct: 0,
       options: [
         { label: 'Rema',      reaction: 'REMA. Calm down, we know every word.' },
-        { label: 'Wizkid',    wrong: 'Good guess. Still no.' },
-        { label: 'Tems',      wrong: 'Pretty close. Not this one.' },
-        { label: 'Burna Boy', wrong: 'Nope! Think of our car rides.' },
+        { label: 'Wizkid',    wrong: 'Ah ah ah as how' },
+        { label: 'Tems',      wrong: 'I meann, techniquely you are right' },
+        { label: 'Burna Boy', wrong: 'Surely, but think of late night vibess' },
       ],
     },
     {
@@ -108,8 +108,8 @@ window.CONFIG = {
       options: [
         { label: 'Christmas',       reaction: 'CHRISTMAS! Obviously. Lights, snow, and you.' },
         { label: 'Halloween',       wrong: 'Spooky, but no.' },
-        { label: 'Thanksgiving',    wrong: 'Too much food, even for you. No.' },
-        { label: "Valentine's Day", wrong: 'Cute. Wrong. Next.' },
+        { label: 'Thanksgiving',    wrong: "Ain't we Bella Hadid, zero waist? So no" },
+        { label: "Valentine's Day", wrong: 'Cute, maybe soon?' },
       ],
     },
     {
@@ -139,8 +139,8 @@ window.CONFIG = {
       correct: 0,
       options: [
         { label: 'Nakupenda', reaction: 'NAKUPENDA. Hearing you say it... it means a lot to Agu.' },
-        { label: 'Mrembo',    wrong: 'Mrembo means pretty... which you are! But try again.' },
-        { label: 'Mahaba',    wrong: 'Mahaba is "affection". So close, but not the phrase.' },
+        { label: 'Mrembo',    wrong: 'Mrembo means pretty... literally you! But try again.' },
+        { label: 'Mahaba',    wrong: 'Mahaba is "affection" haha. Think you are smooth huh? So close.' },
         { label: 'Asante',    wrong: 'That is "thank you". Polite, but no.' },
       ],
     },
