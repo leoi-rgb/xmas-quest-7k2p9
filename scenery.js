@@ -357,12 +357,15 @@ window.Scenery = (() => {
     g.imageSmoothingEnabled = false;
     g.drawImage(oc, dbx - Math.round(4 * BUS_S), Math.round(gy(dbx + 25) + 3 - 21 * BUS_S),Math.round(62 * BUS_S), Math.round(26 * BUS_S));
 
-    // Annie (big curls, red dress) and Sandy, out past the lamp post where the YES/no buttons don't cover them.
-    const ax = Math.floor(W * 0.665);
-    annie(g, ax, gy(ax) + 3);
-    sandy(g, ax + 13, gy(ax + 13) + 3);
+    // Annie (big curls, red dress) and Sandy: drawn 2x and nearer the viewer than the bus. On wide screens they
+    // stand in the clear strip right of the music player; on phones just above it.
+    const wide = P === 3;
+    const ax = Math.floor(W * 0.84);
+    const nearGb = (x) => gy(x) + (wide ? 30 : 1);
+    scaled(g, 2, 24, 22, 12, 20, ax, nearGb(ax), (og, cx, gb) => annie(og, cx, gb));
+    scaled(g, 2, 16, 12, 8, 10, ax + 21, nearGb(ax + 21) + 1, (og, cx, gb) => sandy(og, cx, gb));
     // A snowman keeping watch.
-    const sx = Math.floor(W * 0.79);
+    const sx = Math.floor(W * (wide ? 0.78 : 0.7));
     snowman(g, sx, gy(sx) + 3);
 
     const bird = window.Sprites && window.Sprites.cardinalRaw && window.Sprites.cardinalRaw();
@@ -428,6 +431,15 @@ window.Scenery = (() => {
     rc(g, bx - 2, ty + 16, w + 4, 1, '#e6f2ff');
     rc(g, bx - 1, ty + 15, 6, 1, '#e6f2ff'); rc(g, bx + w - 8, ty + 15, 6, 1, '#e6f2ff');
     rc(g, bx + w + 1, ty + 16, 5, 1, '#dcebf8');
+  }
+
+  // Run fn on a small scratch canvas, then blow it up s times (crisp) so its (lcx, lgb) lands on (cx, gb).
+  function scaled(g, s, w, h, lcx, lgb, cx, gb, fn) {
+    const oc = document.createElement('canvas');
+    oc.width = w; oc.height = h;
+    fn(oc.getContext('2d'), lcx, lgb);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(oc, cx - lcx * s, gb - lgb * s, w * s, h * s);
   }
 
   // Draw a pixel-art picture from rows of letters; '.' is empty. (x, y) is the top left.
