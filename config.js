@@ -187,6 +187,7 @@ window.CONFIG = {
     { text: 'Another banger!', artist: 'Rema', at: 2 },
     { text: 'You could be my heaven babyyy', artist: 'Ayra Starr', at: 3 },
     { text: 'Everywhere, everything, we love you to with the fruits for the worm to eat', artist: 'Noah Kahan', at: 4 },
+    { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 5 },
     { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
     // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
     // { text: '...', song: '...', artist: '...', at: 5 },           // or pin it to question number 5
