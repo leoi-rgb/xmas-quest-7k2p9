@@ -179,15 +179,6 @@ window.CONFIG = {
       ],
     },
     {
-      q: 'Roller rink or ice rink?',
-      options: [
-        { label: 'Roller rink disco night',        reaction: 'Wheels, lights, questionable moves.' },
-        { label: 'Ice rink, hand in hand',         reaction: 'I will hold on very tight.' },
-        { label: 'Both. I am not picky',           reaction: 'Skate everywhere. Good plan.' },
-        { label: 'Cheer and take the photos',      reaction: 'Camera ready. Snap snap.' },
-      ],
-    },
-    {
       kind: 'allcorrect',
       q: "Who is Agu's favorite person?",
       needed: 3,                       // how many she taps before the final line
@@ -214,10 +205,10 @@ window.CONFIG = {
     { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 5 },
     { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 8 },
     { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 9 },
-    { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 11 },
+    { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 10 },
     { text: 'People dey Kelebu from Nigeria to Mozambique (from Naija to Mozambique)', song: 'Kelebu', artist: 'Rema', at: 6 },
     { text: 'You and I stargazing, intertwining souls', song: 'Stargazing', artist: 'Myles Smith', at: 7 },
-    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 10 },
+    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 'parked' },
     { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
     // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
     // { text: '...', song: '...', artist: '...', at: 5 },           // or pin it to question number 5
