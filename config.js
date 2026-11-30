@@ -1,0 +1,276 @@
+// ============================================================================
+//  EVERYTHING you want to personalise lives in this file.
+//  Search for "TODO" to find the things that still need your real answers.
+//  Use {name} for her name and {from} for yours inside any text.
+// ============================================================================
+window.CONFIG = {
+  herName: 'Amara',                // her real name ({real})
+  herNick: 'Mars Bar',             // what {name} turns into
+  nicknames: ['Mars', 'Mars Bar', 'Chizara'],   // {nick} picks a random one each time
+  fromName: 'Agu',                 // what she calls him; shown on the music player
+
+  titleLines: ['A CHRISTMAS', 'QUEST'],
+
+  // How the two of you look in the pixel art. TODO: match real skin, hair and coats.
+  looks: {
+    him: { skin: '#c68a5e', hair: '#2a1a12', beanie: '#d6303d', coat: '#25324f', scarf: '#3b9ed8', pants: '#2e4470' },
+    her: { skin: '#e0a982', hair: '#3a2218', beanie: '#ff8fb1', coat: '#efe6d6', scarf: '#d6303d', pants: '#1d1d2b' },
+  },
+
+  // ---- The date -------------------------------------------------------------
+  date: {
+    label: 'THURSDAY, DEC 10',
+    year: 2026, month: 12, day: 10,
+    startTime: '17:30',            // 24h, used for the "Add to calendar" file
+    endTime: '22:30',
+    utcOffsetHours: 6,             // Chicago in winter is UTC-6 (CST)
+  },
+  calendar: {
+    title: 'Christmas date in downtown Chicago',
+    location: 'Downtown Chicago',
+  },
+
+  // ---- The story, shown as a pixel storybook before the game ---------------
+  // Draft from Agu's outline. Edit any page; each string is one tap-to-turn page.
+  story: {
+    title: 'OUR STORY',
+    pages: [
+      "Once upon a time, there was one young, handsome, chocolate-skinned guy from Tanzania. 6'4\", in case you were wondering.",
+      "One day he laid his eyes on a 5'3\" brown-eyes Igbo girl from Lagos, Nigeria. (Yes, like the song.)",
+      'He wanted to ask her out. He just was not very sure how.',
+      'Now he is finally ready. He is trying to be sneaky about it... but he blushes every single time he sees her.',
+      'Here is the funny part. They both come from warm places. Snow? Barely met it.',
+      'But they both LOVE Christmas. The lights, the music, the whole beautiful idea of it.',
+      'So Agu made a mini quiz to see if they are compatible for a Christmas date. Compatible. Very compatible. Maybe even extremely compatible.',
+      'Turn the page, {name}. Let us find out.',
+    ],
+  },
+
+  // ---- Opening dialogue -----------------------------------------------------
+  intro: [
+    'Wetin de sup, {name}? Agu has summoned you.',
+    "Agu is on a little quest. His final goal: 'A hụrụ m gị n'anya'. You know exactly what that means, {nick}...",
+    'But first, a quick test of how well we know each other. You sabi?',
+    'Some answers have no wrong answers. Some do. Choose wisely, {nick}.',
+  ],
+
+  // ---- Level 1: the quiz ----------------------------------------------------
+  // TODO: tune every question to taste. Question types:
+  //   normal            no wrong answers (every option has a reaction)
+  //   correct: N        only option N is right. Wrong picks grey out with a funny line and she tries again
+  //   kind:'allcorrect' every option is right; the first few say "almost there", then the final line
+  //   kind:'memes'      pixel cat and dog meme cards
+  wrongLines: ['Hmm, not quite. Try again!', 'Ooh, so close. Not that one.', 'Agu is judging you lovingly. Again!'],
+  levelOne: { big: 'LEVEL 1', small: 'How well do we know each other?' },
+  quiz: [
+    {
+      q: "Which artist is Agu's all-time favorite?",
+      correct: 0,
+      options: [
+        { label: 'J. Cole',        reaction: 'J. COLE! Obviously. Take notes, {nick}.' },
+        { label: 'Burna Boy',      wrong: 'Great taste. Wrong answer.' },
+        { label: 'Drake',          wrong: 'Not even close. Rude.' },
+        { label: 'Kendrick Lamar', wrong: 'A legend, but not number one.' },
+      ],
+    },
+    {
+      q: 'Which artist do we play together the most?',
+      correct: 0,
+      options: [
+        { label: 'Rema',      reaction: 'REMA. Calm down, we know every word.' },
+        { label: 'Wizkid',    wrong: 'Good guess. Still no.' },
+        { label: 'Tems',      wrong: 'Pretty close. Not this one.' },
+        { label: 'Burna Boy', wrong: 'Nope! Think of our car rides.' },
+      ],
+    },
+    {
+      q: 'What kind of music do we listen to most?',
+      correct: 0,
+      options: [
+        { label: 'Afrobeats', reaction: 'AFROBEATS. The soundtrack of us.' },
+        { label: 'Amapiano',  wrong: 'Close cousin, but no.' },
+        { label: 'R&B',       wrong: 'Smooth guess. Wrong, though.' },
+        { label: 'Hip-hop',   wrong: 'Agu approves of the effort. Try again.' },
+      ],
+    },
+    {
+      q: 'Pick an artist we both love.',
+      options: [
+        { label: 'Rema',           reaction: 'REMA! The MOST right answer. We both love Rema.' },
+        { label: 'Noah Kahan',     reaction: 'Noah Kahan is right too! (But Rema is the MOST right.)' },
+        { label: 'Burna Boy',      reaction: 'We both stan. (Noah Kahan too, do not lie. But Rema first.)' },
+        { label: 'Tems',           reaction: 'On repeat. (Noah Kahan too, obviously. But Rema first.)' },
+      ],
+    },
+    {
+      q: 'What is your favorite holiday?',
+      correct: 0,
+      options: [
+        { label: 'Christmas',       reaction: 'CHRISTMAS! Obviously. Lights, snow, and you.' },
+        { label: 'Halloween',       wrong: 'Spooky, but no.' },
+        { label: 'Thanksgiving',    wrong: 'Too much food, even for you. No.' },
+        { label: "Valentine's Day", wrong: 'Cute. Wrong. Next.' },
+      ],
+    },
+    {
+      kind: 'memes',
+      q: 'Which meme is us?',
+      options: [
+        { animal: 'cat', mood: 'judge',  fur: '#e9a35a', top: 'ME WHEN YOU SAY',   bottom: '"SORRY" AGAIN',        reaction: 'We say sorry SO many times. Sorry. (See?)' },
+        { animal: 'cat', mood: 'scream', fur: '#8c93a6', top: 'US AFTER WATCHING', bottom: 'OBSESSION',            reaction: 'NO NO NOOOO. We are still not over it.' },
+        { animal: 'cat', mood: 'happy',  fur: '#f1c27d', top: 'ME WHEN',           bottom: 'KELEBU PLAYS',         reaction: 'KELEBU! Instant dance party. Every time.' },
+        // TODO: placeholder. Replace with your 4th meme (any animal: 'cat' or 'dog'; mood: judge | scream | happy for cats, happy | derp for dogs).
+        { animal: 'dog', mood: 'derp',   fur: '#e8d3a8', top: 'MY BRAIN AT',       bottom: 'THE AIRPORT',          reaction: 'Fully derp. Fully us.' },
+      ],
+    },
+    {
+      q: 'When was our first kiss?',
+      correct: 1,
+      options: [
+        { label: 'Sept 21', wrong: 'Ouch. Try again, Agu is hurt.' },
+        { label: 'Oct 9',   reaction: 'OCT 9. Core memory unlocked.' },
+        { label: 'Oct 31',  wrong: 'Spooky guess. No.' },
+        { label: 'Nov 14',  wrong: 'Way too late. Rewind!' },
+      ],
+    },
+    {
+      // Culture question 1 (Swahili). Spellings: nakupenda = I love you.
+      q: 'How do you say "I love you" in Swahili?',
+      correct: 0,
+      options: [
+        { label: 'Nakupenda', reaction: 'NAKUPENDA. Hearing you say it... it means a lot to Agu.' },
+        { label: 'Mrembo',    wrong: 'Mrembo means pretty... which you are! But try again.' },
+        { label: 'Mahaba',    wrong: 'Mahaba is "affection". So close, but not the phrase.' },
+        { label: 'Asante',    wrong: 'That is "thank you". Polite, but no.' },
+      ],
+    },
+    {
+      // Culture question 2 (Pidgin).
+      q: "Abi you sabi Pidgin? What does 'Wetin de sup?' mean?",
+      correct: 0,
+      options: [
+        { label: "What's up?",          reaction: 'You sabi! Correct. Na wow, {nick}!' },
+        { label: "What's for dinner?",  wrong: 'Hungry again? Abi you no sabi? Try again.' },
+        { label: 'Where are you?',      wrong: 'Dem no ask that one. Try again!' },
+        { label: 'Who is that?',        wrong: 'Chai, no be so. Try again!' },
+      ],
+    },
+    {
+      q: 'Roller rink or ice rink?',
+      options: [
+        { label: 'Roller rink disco night',        reaction: 'Wheels, lights, questionable moves.' },
+        { label: 'Ice rink, hand in hand',         reaction: 'I will hold on very tight.' },
+        { label: 'Both. I am not picky',           reaction: 'Skate everywhere. Good plan.' },
+        { label: 'Cheer and take the photos',      reaction: 'Camera ready. Snap snap.' },
+      ],
+    },
+    {
+      kind: 'allcorrect',
+      q: "Who is Agu's favorite person?",
+      needed: 3,                       // how many she taps before the final line
+      options: [
+        { label: 'Zara' }, { label: 'Amara' }, { label: 'Amara Zara Nwuneli' },
+        { label: 'Mars Bar' }, { label: 'Chizara' },
+      ],
+      almost: ['Ooh, almost there... almost there!', 'Warmer... so close now!', 'One more... you are basically there!'],
+      final: 'YES! They are ALL you. Agu has a lot of names for his favorite person.',
+    },
+  ],
+
+  // ---- Song one-liners: little "now playing" cards that show the two of you know these by heart.
+  // `at` says where each one appears: 'ask', 'yes', 'compat', 'booth', 'map', a quiz question number
+  // (1, 2, 3...), or 'quiz' to drop it onto the next quiz question that has none.
+  // TODO: add more lines as you pick them. Keep each to a short line.
+  lyrics: [
+    // Wording is exactly as Agu typed it. One per question so far; more coming.
+    { text: "There's no such thing like a life that's better than yours", artist: 'J. Cole', at: 1 },
+    { text: 'Another banger!', artist: 'Rema', at: 2 },
+    { text: 'You could be my heaven babyyy', artist: 'Ayra Starr', at: 3 },
+    { text: 'Everywhere, everything, we love you to with the fruits for the worm to eat', artist: 'Noah Kahan', at: 4 },
+    { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
+    // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
+    // { text: '...', song: '...', artist: '...', at: 5 },           // or pin it to question number 5
+  ],
+
+  // ---- Compatibility slider (0 to 100, then it breaks and shoots to 1,000%) ---
+  cleared: { big: 'LEVEL CLEARED!' },
+  compat: {
+    prompt: 'One last test, {nick}. Drag the heart to see how compatible we are.',
+    hint: 'Keep going... all the way to the right.',
+    breakLine: 'Wait... it does not stop at 100.',
+    final: [
+      'COMPATIBILITY: 1,000%.',
+      'The scale was not built for us.',
+      'One more level remains... the final boss.',
+    ],
+  },
+  finalLevel: { big: 'FINAL LEVEL', small: 'The Big Question' },
+
+  // ---- The ask --------------------------------------------------------------
+  ask: {
+    question: '{name}, would you let Agu take you out on a Christmas date? Thursday, Dec 10, downtown Chicago.',
+    yes: 'YES!',
+    no: 'no',
+    maxDodges: 8,                  // after this many dodges, "no" gives up
+    noFinal: 'ok fine, yes',
+    noTaunts: [
+      'Chaiii! You almost got me.',
+      'Nice try, {nick}!',
+      'It is shy. Try again?',
+      'Are you sure about that?',
+      "Agu's heart just skipped a beat.",
+      'Plot twist: it is faster than you.',
+      'Please? The YES button is right there.',
+      'Okay, it is out of energy...',
+    ],
+  },
+
+  // ---- After she says yes ---------------------------------------------------
+  yesLines: [
+    'YOU SAID YES!!!',
+    'Achievement unlocked: Best Date Ever (pending).',
+    'Look who showed up to celebrate...',
+  ],
+  hugLines: [
+    'Miles and Gwen approve. 10 out of 10. Would hug again.',
+    'This calls for a photo booth. Smile!',
+  ],
+
+  // ---- Photo booth (4 shots, then a photostrip she can save) ----------------
+  photobooth: {
+    intro: 'PHOTO BOOTH',
+    button: 'SMILE!',
+    after: 'Fresh off the printer. Keep it.',
+    save: 'SAVE STRIP',
+    next: 'SEE THE PLAN',
+    caption: 'AGU + {real}',
+    captionDate: 'DEC 10 2026',
+  },
+
+  // ---- The itinerary --------------------------------------------------------
+  // icon: market | cup | skate | rollerskate | gift | books   (TODO: check hours + fix times/places)
+  itineraryIntro: 'Your quest map for Thursday:',
+  stops: [
+    { icon: 'market', time: '5:30 PM', title: 'Christkindlmarket',
+      where: 'Downtown Chicago',
+      blurb: 'Lights, mugs, snacks, and wandering in the cold with you.' },
+    { icon: 'skate',  time: '7:15 PM', title: 'Ice skating',
+      where: 'Downtown Chicago',
+      blurb: 'I promise to catch you. I make no promises about myself.' },
+    { icon: 'cup',    time: '9:00 PM', title: 'Amorino, late night',
+      where: 'Amorino, downtown',
+      blurb: 'A hot drink to thaw out, and the best end to the night.' },
+    { icon: 'gift',   time: '??:??',   title: 'Surprise stop',
+      where: '???',
+      blurb: 'And maybe one more thing. You will have to come to find out.',
+      secret: true },
+  ],
+  footer: 'See you Thursday. Make we comot go downtown, abi?',
+
+  // ---- Where her answer is saved (see supabase.sql). Leave blank to skip. ---
+  supabase: {
+    url: 'https://ldbjqjzyzsigkpikjacd.supabase.co',
+    anonKey: 'sb_publishable_GsNMQvICmBxBSloS5AnqEw_W36fA-YS',   // public key; insert-only via RLS
+    table: 'date_responses',
+  },
+};
