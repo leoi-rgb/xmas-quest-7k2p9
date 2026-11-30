@@ -116,6 +116,17 @@ window.CONFIG = {
       ],
     },
     {
+      // One right answer (the default foods). The others grey out with their line.
+      q: 'What is one thing Agu & Mars will most likely get for lunch?',
+      correct: 1,
+      options: [
+        { label: 'Rice & beans',                    wrong: "Haha someone's inside joke w Faus, keep trying" },
+        { label: 'Vegan burger vs rice n chicken',  reaction: 'Yesss, our default foods heheee' },
+        { label: 'Egusi soup and garii',            wrong: 'That one soup from grams slappedd' },
+        { label: 'Salmon & fries',                  wrong: 'Agu was put on salmon by Zara, he kinda liked it' },
+      ],
+    },
+    {
       q: 'What is your favorite holiday?',
       correct: 0,
       options: [
@@ -197,16 +208,16 @@ window.CONFIG = {
     // Wording is exactly as Agu typed it. One per question so far; more coming.
     { text: "There's no such thing like a life that's better than yours", artist: 'J. Cole', at: 1 },
     { text: 'You could be my heaven babyyy', artist: 'Ayra Starr', at: 2 },
-    // Parked: their old questions were cut. Change 'parked' to a question number (or 'quiz') to show them again.
+    // (A lyric with at: 'parked' stays hidden until you give it a question number.)
     { text: 'Another banger!', artist: 'Rema', at: 3 },
-    { text: "Everywhere, everything. I wanna love you till we're food for the worms to eat.", artist: 'Noah Kahan', at: 'parked' },
-    { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 4 },
-    { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 7 },
-    { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 8 },
-    { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 10 },
-    { text: 'People dey Kelebu from Nigeria to Mozambique (from Naija to Mozambique)', song: 'Kelebu', artist: 'Rema', at: 5 },
-    { text: 'You and I stargazing, intertwining souls', song: 'Stargazing', artist: 'Myles Smith', at: 6 },
-    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 9 },
+    { text: "Everywhere, everything. I wanna love you till we're food for the worms to eat.", artist: 'Noah Kahan', at: 4 },
+    { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 5 },
+    { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 8 },
+    { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 9 },
+    { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 11 },
+    { text: 'People dey Kelebu from Nigeria to Mozambique (from Naija to Mozambique)', song: 'Kelebu', artist: 'Rema', at: 6 },
+    { text: 'You and I stargazing, intertwining souls', song: 'Stargazing', artist: 'Myles Smith', at: 7 },
+    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 10 },
     { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
     // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
     // { text: '...', song: '...', artist: '...', at: 5 },           // or pin it to question number 5
