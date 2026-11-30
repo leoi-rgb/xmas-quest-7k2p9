@@ -186,7 +186,7 @@ window.CONFIG = {
     { text: "There's no such thing like a life that's better than yours", artist: 'J. Cole', at: 1 },
     { text: 'Another banger!', artist: 'Rema', at: 2 },
     { text: 'You could be my heaven babyyy', artist: 'Ayra Starr', at: 3 },
-    { text: 'Everywhere, everything, we love you to with the fruits for the worm to eat', artist: 'Noah Kahan', at: 4 },
+    { text: "Everywhere, everything. I wanna love you till we're food for the worms to eat.", artist: 'Noah Kahan', at: 4 },
     { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 5 },
     { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 8 },
     { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 9 },
