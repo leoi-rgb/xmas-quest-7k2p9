@@ -77,32 +77,23 @@ window.CONFIG = {
       ],
     },
     {
-      q: 'Which artist do we play together the most?',
-      correct: 0,
+      // Memory question: no wrong answers. Picking 1 to 3 shows the full memory and a "try another"
+      // line; the option marked end:true is the one that finishes the question.
+      kind: 'memory',
+      q: "What is Agu's most cherished memory of Lemara? (Mallika came up with this name haha)",
       options: [
-        { label: 'Rema',      reaction: 'REMA. Calm down, we know every word.' },
-        { label: 'Wizkid',    wrong: 'Ah ah ah as how' },
-        { label: 'Tems',      wrong: 'I meann, techniquely you are right' },
-        { label: 'Burna Boy', wrong: 'Surely, but think of late night vibess' },
-      ],
-    },
-    {
-      q: 'What kind of music do we listen to most?',
-      correct: 0,
-      options: [
-        { label: 'Afrobeats', reaction: 'AFROBEATS. The soundtrack of us.' },
-        { label: 'Amapiano',  wrong: 'Close cousin, but no.' },
-        { label: 'R&B',       wrong: 'Smooth guess. Wrong, though.' },
-        { label: 'Hip-hop',   wrong: 'Agu approves of the effort. Try again.' },
-      ],
-    },
-    {
-      q: 'Pick an artist we both love.',
-      options: [
-        { label: 'Rema',           reaction: 'REMA! The MOST right answer. We both love Rema.' },
-        { label: 'Noah Kahan',     reaction: 'Noah Kahan is right too! (But Rema is the MOST right.)' },
-        { label: 'Burna Boy',      reaction: 'We both stan. (Noah Kahan too, do not lie. But Rema first.)' },
-        { label: 'Tems',           reaction: 'On repeat. (Noah Kahan too, obviously. But Rema first.)' },
+        { label: 'Late nights, LEDs and dancing',
+          full: 'The late nights in your room putting on LEDs, dancing to music, unbraiding your hair.',
+          line: 'I always smile just thinking of this, try another answer' },
+        { label: 'The Hotpot sidequest day',
+          full: 'The Hotpot sidequest day with Faus-the-force & Kendra, us walking hand by hand while blasting music on public.',
+          line: 'Leochi loved when you invited him to hangout w your friends, but maybee another answer?' },
+        { label: 'Downtown movie date and mall side quests',
+          full: 'Downtown movie date & random side quest in malls.',
+          line: "In the train you said Nakupenda almost 4 times, my heart melted in each- I can't forget" },
+        { label: "Le's 21st birthday night", end: true,
+          full: "Le's 21st birthday night and the amazing bike ride to the point.",
+          line: "This one shall forever live rent free in Agu's head, you know how to make nights special" },
       ],
     },
     {
@@ -186,16 +177,17 @@ window.CONFIG = {
   lyrics: [
     // Wording is exactly as Agu typed it. One per question so far; more coming.
     { text: "There's no such thing like a life that's better than yours", artist: 'J. Cole', at: 1 },
-    { text: 'Another banger!', artist: 'Rema', at: 2 },
-    { text: 'You could be my heaven babyyy', artist: 'Ayra Starr', at: 3 },
-    { text: "Everywhere, everything. I wanna love you till we're food for the worms to eat.", artist: 'Noah Kahan', at: 4 },
-    { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 5 },
-    { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 8 },
-    { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 9 },
-    { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 11 },
-    { text: 'People dey Kelebu from Nigeria to Mozambique (from Naija to Mozambique)', song: 'Kelebu', artist: 'Rema', at: 6 },
-    { text: 'You and I stargazing, intertwining souls', song: 'Stargazing', artist: 'Myles Smith', at: 7 },
-    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 10 },
+    { text: 'You could be my heaven babyyy', artist: 'Ayra Starr', at: 2 },
+    // Parked: their old questions were cut. Change 'parked' to a question number (or 'quiz') to show them again.
+    { text: 'Another banger!', artist: 'Rema', at: 'parked' },
+    { text: "Everywhere, everything. I wanna love you till we're food for the worms to eat.", artist: 'Noah Kahan', at: 'parked' },
+    { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 3 },
+    { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 6 },
+    { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 7 },
+    { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 9 },
+    { text: 'People dey Kelebu from Nigeria to Mozambique (from Naija to Mozambique)', song: 'Kelebu', artist: 'Rema', at: 4 },
+    { text: 'You and I stargazing, intertwining souls', song: 'Stargazing', artist: 'Myles Smith', at: 5 },
+    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 8 },
     { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
     // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
     // { text: '...', song: '...', artist: '...', at: 5 },           // or pin it to question number 5

@@ -189,6 +189,40 @@
     });
   }
 
+  // Memory question: no wrong answers. Picking a normal option shows the full memory and a sweet
+  // "try another" line; the option marked end:true shows its line and finishes the question.
+  function chooseMemory(item) {
+    return new Promise((resolve) => {
+      choices.className = '';
+      choices.replaceChildren();
+      let busy = false;
+      const picked = [];
+      item.options.forEach((o, i) => {
+        const b = el('button', 'pbtn opt', o.label);
+        b.type = 'button';
+        b.addEventListener('click', async () => {
+          if (busy || b.classList.contains('done')) return;
+          busy = true;
+          Snd.select();
+          picked.push(i);
+          await type(o.full || o.label, { speed: 20 });
+          await waitTap();
+          await type(o.line, { speed: 20 });
+          if (o.end) {
+            await waitTap();
+            choices.replaceChildren();
+            resolve({ idx: i, picked });
+            return;
+          }
+          b.classList.add('done');
+          Snd.heart();
+          busy = false;
+        });
+        choices.append(b);
+      });
+    });
+  }
+
   function chooseMemes(options) {
     return new Promise((resolve) => {
       choices.className = 'memes';
@@ -336,6 +370,9 @@
       } else if (item.kind === 'allcorrect') {
         const r = await chooseAll(item);
         answer = r.picked.map((k) => item.options[k].label).join(' / '); reaction = item.final;
+      } else if (item.kind === 'memory') {
+        const r = await chooseMemory(item);
+        answer = r.picked.map((k) => item.options[k].label).join(' / '); reaction = null; // lines already shown
       } else if (item.correct != null) {
         const r = await chooseCorrect(item);
         tries = r.tries; answer = item.options[r.idx].label; reaction = item.options[r.idx].reaction;
@@ -346,8 +383,7 @@
       state.answers.push({ q: item.q, a: answer, ...(tries ? { tries } : {}) });
       setHearts(total, i + 1);
       Snd.heart();
-      await type(reaction);
-      await waitTap();
+      if (reaction) { await type(reaction); await waitTap(); }
       // First time she nails an answer-checked question straight away: nudge her toward the funny wrong answers.
       if (item.correct != null && tries === 0 && !state.hinted && C.wrongHint && i < total - 1) {
         state.hinted = true;
