@@ -381,47 +381,64 @@
     await type(K.prompt);
 
     await new Promise((resolve) => {
-      let v = 0, locked = false, dragging = false, lastTick = 0;
+      // Phase 1: the scale runs 0 to 100. At 100 the game says "that's not enough" and the scale
+      // extends to 1,000%. Phase 2: she pushes the heart to the new end.
+      let v = 0, max = 100, phase = 1, locked = false, dragging = false, lastTick = 0;
       const render = () => {
-        const p = Math.min(100, v);
+        const p = Math.min(100, v / max * 100);
         fillBar.style.width = p + '%';
         thumb.style.left = p + '%';
         num.textContent = fmt(v);
+        if (phase === 2) num.classList.toggle('huge', v >= 400);
       };
-      const hintTimer = setTimeout(() => { if (!locked) hint.textContent = fill(K.hint); }, 4500);
+      let hintTimer = setTimeout(() => { if (!locked) hint.textContent = fill(K.hint); }, 4500);
 
-      async function breakIt() {
-        if (locked) return;
+      async function reachedHundred() {
         locked = true;
         clearTimeout(hintTimer);
         hint.textContent = '';
         v = 100; render();
         num.classList.add('big');
-        Snd.win(); flash(); Fx.burst(50);
+        Snd.win(); flash(); Fx.burst(40);
         type(K.breakLine, { speed: 16 });
-        await sleep(reduced ? 100 : 1100);
+        await sleep(reduced ? 100 : 1700);
+        // The scale gets longer: the heart slides back to the 100 mark on a 1,000 scale.
+        max = 1000; phase = 2;
+        slider.classList.add('extended', 'anim');
+        const ticks = el('div', 'ticks');
+        ticks.append(el('span', 't100', '100%'), el('span', 't1000', '1,000%'));
+        slider.append(ticks);
+        Snd.level();
+        render();
+        type(K.extendLine, { speed: 16 });
+        await sleep(reduced ? 100 : 900);
+        slider.classList.remove('anim');
+        locked = false;
+        hintTimer = setTimeout(() => { if (!locked) hint.textContent = fill(K.hint2); }, 4500);
+      }
+
+      async function reachedEnd() {
+        locked = true;
+        clearTimeout(hintTimer);
+        hint.textContent = '';
+        v = 1000; render();
         num.classList.add('huge');
         fillBar.classList.add('overflow');
-        const steps = 50;
-        for (let k = 1; k <= steps; k++) {
-          v = 100 + 900 * Math.pow(k / steps, 2);
-          num.textContent = fmt(v);
-          Snd.blip();
-          await sleep(reduced ? 0 : 32);
-        }
-        v = 1000; num.textContent = fmt(v);
         flash(); Fx.burst(170); Snd.win();
-        await sleep(reduced ? 100 : 700);
+        await sleep(reduced ? 100 : 1200);
         resolve();
       }
 
       const setFrom = (e) => {
+        if (locked) return;
         const r = track.getBoundingClientRect();
-        v = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100;
+        const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        v = phase === 1 ? ratio * 100 : Math.max(100, ratio * 1000);
         render();
         const now = performance.now();
         if (now - lastTick > 90) { Snd.blip(); lastTick = now; }
-        if (v >= 99.5) breakIt();
+        if (phase === 1 && v >= 99.5) reachedHundred();
+        else if (phase === 2 && v >= 995) reachedEnd();
       };
       slider.addEventListener('pointerdown', (e) => {
         if (locked) return;
@@ -429,14 +446,18 @@
         try { slider.setPointerCapture(e.pointerId); } catch { /* synthetic pointers */ }
         setFrom(e);
       });
-      slider.addEventListener('pointermove', (e) => { if (dragging && !locked) setFrom(e); });
+      slider.addEventListener('pointermove', (e) => { if (dragging) setFrom(e); });
       const stop = () => { dragging = false; };
       slider.addEventListener('pointerup', stop);
       slider.addEventListener('pointercancel', stop);
       slider.addEventListener('keydown', (e) => {
         if (locked) return;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); v = Math.min(100, v + 5); render(); if (v >= 100) breakIt(); }
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); v = Math.max(0, v - 5); render(); }
+        const step = phase === 1 ? 5 : 50;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault(); v = Math.min(max, v + step); render();
+          if (phase === 1 && v >= 100) reachedHundred(); else if (phase === 2 && v >= 1000) reachedEnd();
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); v = Math.max(phase === 1 ? 0 : 100, v - step); render(); }
       });
       render();
     });
@@ -784,7 +805,7 @@
   const isLocal = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);
   if (isLocal || new URLSearchParams(location.search).has('dev')) {
     const bar = el('div', 'devbar');
-    [['START', ''], ['STORY', 'story'], ['QUIZ', 'quiz'], ['ASK', 'ask'], ['YES', 'yes'], ['BOOTH', 'booth'], ['MAP', 'itinerary']].forEach(([label, scene]) => {
+    [['START', ''], ['STORY', 'story'], ['QUIZ', 'quiz'], ['SLIDER', 'compat'], ['ASK', 'ask'], ['YES', 'yes'], ['BOOTH', 'booth'], ['MAP', 'itinerary']].forEach(([label, scene]) => {
       const b = el('button', '', label);
       b.type = 'button';
       b.addEventListener('click', () => { location.href = location.pathname + (scene ? `?scene=${scene}` : ''); });
@@ -795,14 +816,15 @@
 
   async function main() {
     // Dev shortcut: ?scene=story|quiz|ask|yes|booth|itinerary jumps ahead for testing.
-    const order = ['title', 'story', 'quiz', 'ask', 'yes', 'booth', 'itinerary'];
+    const order = ['title', 'story', 'quiz', 'compat', 'ask', 'yes', 'booth', 'itinerary'];
     const jump = Math.max(0, order.indexOf(new URLSearchParams(location.search).get('scene')));
     if (jump === 0) await titleScene(); else Snd.unlock();
     if (jump <= 1) await storyScene();
-    if (jump <= 2) { if (jump <= 1) await introScene(); await quizScene(); await clearedScene(); }
-    if (jump <= 3) await askScene();
-    if (jump <= 4) await yesScene();
-    if (jump <= 5) await boothScene();
+    if (jump <= 2) { if (jump <= 1) await introScene(); await quizScene(); }
+    if (jump <= 3) await clearedScene();
+    if (jump <= 4) await askScene();
+    if (jump <= 5) await yesScene();
+    if (jump <= 6) await boothScene();
     await itineraryScene();
   }
 

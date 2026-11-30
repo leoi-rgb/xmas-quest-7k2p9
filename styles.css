@@ -337,3 +337,12 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .lyric .lsrc { font: 6px var(--display); color: #7fe3ff; margin-top: 4px; letter-spacing: 1px; }
 
 .title .for b { font-size: 14px; letter-spacing: 1px; text-shadow: 2px 2px 0 #000; }
+
+/* ---- Compatibility scale extending from 100 to 1,000% ---- */
+.slider.anim .thumb { transition: left .9s steps(9); }
+.slider.anim .fillbar { transition: width .9s steps(9); }
+.slider .ticks { position: absolute; left: 0; right: 0; top: 46px; height: 14px; pointer-events: none; }
+.slider .ticks span { position: absolute; top: 0; font: 7px var(--display); color: var(--paper); text-shadow: 0 2px 0 #000; white-space: nowrap; animation: pop .3s steps(3); }
+.slider .ticks .t100 { left: 10%; transform: translateX(-50%); color: var(--gold); }
+.slider .ticks .t1000 { right: 0; }
+.slider.extended .track { box-shadow: 0 0 0 3px var(--gold), 0 8px 14px rgba(0, 0, 0, .5); }

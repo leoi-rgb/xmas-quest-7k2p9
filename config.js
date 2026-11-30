@@ -205,8 +205,10 @@ window.CONFIG = {
   cleared: { big: 'LEVEL CLEARED!' },
   compat: {
     prompt: 'One last test, {nick}. Drag the heart to see how compatible we are.',
-    hint: 'Keep going... all the way to the right.',
-    breakLine: 'Wait... it does not stop at 100.',
+    hint: 'Drag it all the way to the right.',
+    breakLine: "Huh... that's not enough.",
+    extendLine: 'The scale just got longer. Push it all the way, {nick}!',
+    hint2: 'All the way to the right, {nick}... you can do it.',
     final: [
       'COMPATIBILITY: 1,000%.',
       'The scale was not built for us.',
