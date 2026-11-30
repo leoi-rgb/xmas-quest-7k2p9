@@ -365,16 +365,18 @@ window.Scenery = (() => {
     const ax = Math.floor(W * 0.84);
     const nearGb = (x) => gy(x) + (wide ? 30 : 1);
     const mkFrame = (w, h, fn) => { const oc = document.createElement('canvas'); oc.width = w; oc.height = h; fn(oc.getContext('2d')); return oc; };
+    // The snowman keeps watch at the far right, clear of their path; on phones they turn round before reaching him.
+    const snowX = Math.floor(W * (wide ? 0.74 : 0.9));
     cast = {
       s: 2, gb: nearGb,
-      minX: Math.floor(W * (wide ? 0.83 : 0.34)), maxX: W - 34,
+      minX: Math.floor(W * (wide ? 0.83 : 0.34)), maxX: wide ? W - 34 : snowX - 45,
       x: ax, dir: -1, pause: 0, step: 0,
       annie: [0, 1].map((f) => mkFrame(24, 22, (og) => annie(og, 12, 20, f))),
       sandy: [0, 1].map((f) => mkFrame(16, 12, (og) => sandy(og, 8, 10, f))),
     };
     cast.x = Math.min(cast.maxX, Math.max(cast.minX, ax));
     // A snowman keeping watch.
-    const sx = Math.floor(W * (wide ? 0.78 : 0.7));
+    const sx = snowX;
     scaled(g, 2, 24, 30, 12, 28, sx, gy(sx) + 3, (og, cx, gb) => snowman(og, cx, gb));
 
     const bird = window.Sprites && window.Sprites.cardinalRaw && window.Sprites.cardinalRaw();
