@@ -49,7 +49,7 @@ window.CONFIG = {
   // ---- Opening dialogue -----------------------------------------------------
   intro: [
     'Wetin de sup, {name}? Agu has summoned you.',
-    "Agu is on a little quest. His final goal: 'A hụrụ m gị n'anya'. You know exactly what that means, {nick}...",
+    "Agu is on a little side quest. He wants to go chop life, no chop breakfast w you before you go commot for Naija's detty December.",
     'But first, a quick test of how well we know each other. You sabi?',
     'Some answers have no wrong answers. Some do. Choose wisely, {nick}.',
     'Secret tip: if you want even MORE fun, pick the wrong answers on purpose. Agu worked hard on those.',
