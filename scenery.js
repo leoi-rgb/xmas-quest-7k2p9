@@ -348,8 +348,22 @@ window.Scenery = (() => {
     rc(g, lx - 6, lb - 1, 13, 2, 'rgba(255,230,170,0.5)');
 
     // A Lagos danfo (yellow minibus) parked in the snow, a long way from home.
-    const dbx = Math.floor(W * 0.33);
-    danfo(g, dbx, gy(dbx + 17) + 3 - 17);   // same depth as the lamp post, so the UI panels don't hide it
+    // Everything here stands at the lamp post's depth, so the UI panels don't hide it.
+    const dbx = Math.floor(W * 0.28);
+    const BUS_S = 1.5;
+    const oc = document.createElement('canvas');
+    oc.width = 62; oc.height = 26;
+    danfo(oc.getContext('2d'), 4, 4);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(oc, dbx - Math.round(4 * BUS_S), Math.round(gy(dbx + 25) + 3 - 21 * BUS_S),Math.round(62 * BUS_S), Math.round(26 * BUS_S));
+
+    // Annie (curly red hair, red dress) and Sandy, out past the lamp post where the YES/no buttons don't cover them.
+    const ax = Math.floor(W * 0.665);
+    annie(g, ax, gy(ax) + 3);
+    sandy(g, ax + 13, gy(ax + 13) + 3);
+    // A snowman keeping watch.
+    const sx = Math.floor(W * 0.79);
+    snowman(g, sx, gy(sx) + 3);
 
     const bird = window.Sprites && window.Sprites.cardinalRaw && window.Sprites.cardinalRaw();
     if (bird) {
@@ -414,6 +428,77 @@ window.Scenery = (() => {
     rc(g, bx - 2, ty + 16, w + 4, 1, '#e6f2ff');
     rc(g, bx - 1, ty + 15, 6, 1, '#e6f2ff'); rc(g, bx + w - 8, ty + 15, 6, 1, '#e6f2ff');
     rc(g, bx + w + 1, ty + 16, 5, 1, '#dcebf8');
+  }
+
+  // Draw a pixel-art picture from rows of letters; '.' is empty. (x, y) is the top left.
+  function art(g, x, y, rows, pal) {
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) if (row[i] !== '.') rc(g, x + i, y + j, 1, 1, pal[row[i]]);
+    });
+  }
+  const shadow = (g, cx, gb, rx) => { g.fillStyle = 'rgba(40,70,110,0.35)'; g.beginPath(); g.ellipse(cx, gb, rx, 1.6, 0, 0, Math.PI * 2); g.fill(); };
+
+  // Little Orphan Annie: big curly red hair, red dress, white collar. cx = centre, gb = ground.
+  function annie(g, cx, gb) {
+    shadow(g, cx, gb, 7);
+    art(g, cx - 5, gb - 17, [
+      '...RRwRR...',
+      '.RRrRRRrRR.',
+      'RrRRRRRRRrR',
+      'RRRSSSSSRRR',
+      'RrSSSSSSSrR',
+      'RRSeSSSeSRR',
+      '.RSSSSSSSR.',
+      '..RSSmSSR..',
+      '...WSSSW...',
+      '..WWWWWWW..',
+      '.SDDDDDDDS.',
+      '.SDDDDDDDS.',
+      '..DDDDDDD..',
+      '.DDDDDDDDD.',
+      '..SS...SS..',
+      '..WW...WW..',
+      '..BB...BB..',
+    ], { R: '#d2451e', r: '#9c2a12', w: '#f4faff', S: '#f4cfa8', e: '#2a1a12', m: '#c0504d', W: '#ffffff', D: '#e03040', B: '#17120d' });
+    rc(g, cx - 3, gb - 15, 2, 1, '#f4faff'); rc(g, cx + 2, gb - 14, 1, 1, '#f4faff');   // snowflakes caught in her curls
+  }
+
+  // Sandy, her shaggy dog, facing her.
+  function sandy(g, cx, gb) {
+    shadow(g, cx, gb, 5);
+    art(g, cx - 4, gb - 6, [
+      'kk.....t',
+      'kkOOOOtt',
+      'neOOOOOO',
+      '.OOOOOOO',
+      '.O.O.O.O',
+      '.o.o.o.o',
+    ], { k: '#a86a22', O: '#e2a04a', o: '#c9822d', t: '#e2a04a', n: '#17120d', e: '#17120d' });
+    rc(g, cx, gb - 7, 3, 1, '#f4faff');   // snow on his back
+  }
+
+  // Snowman with a top hat, red scarf, carrot nose and stick arms.
+  function snowman(g, cx, gb) {
+    const SN = '#f4faff', SH = '#c9ddf0', K = '#17120d';
+    const disc = (x, y, r) => {
+      for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) {
+        if (i * i + j * j > r * r + r * 0.6) continue;
+        rc(g, x + i, y + j, 1, 1, i + j > r * 0.8 ? SH : SN);
+      }
+    };
+    shadow(g, cx, gb, 7);
+    line(g, cx - 4, gb - 12, cx - 9, gb - 16, '#5a3a22'); rc(g, cx - 9, gb - 17, 1, 1, '#5a3a22'); rc(g, cx - 8, gb - 15, 1, 1, '#5a3a22');
+    line(g, cx + 4, gb - 12, cx + 9, gb - 14, '#5a3a22'); rc(g, cx + 9, gb - 16, 1, 3, '#5a3a22');
+    disc(cx, gb - 5, 5);
+    disc(cx, gb - 12, 4);
+    disc(cx, gb - 17, 3);
+    rc(g, cx - 1, gb - 12, 1, 1, K); rc(g, cx - 1, gb - 9, 1, 1, K);   // coal buttons
+    rc(g, cx - 1, gb - 18, 1, 1, K); rc(g, cx + 1, gb - 18, 1, 1, K);   // eyes
+    rc(g, cx, gb - 17, 3, 1, '#ff8a2a');                                 // carrot nose
+    rc(g, cx - 1, gb - 15, 1, 1, K); rc(g, cx + 1, gb - 15, 1, 1, K); rc(g, cx, gb - 14, 1, 1, K);   // smile
+    rc(g, cx - 3, gb - 14 + 0, 7, 1, '#d6303d'); rc(g, cx + 2, gb - 13, 2, 3, '#d6303d');           // scarf
+    rc(g, cx - 4, gb - 20, 9, 1, K); rc(g, cx - 2, gb - 24, 5, 4, K); rc(g, cx - 2, gb - 21, 5, 1, '#d6303d');   // top hat
+    rc(g, cx - 2, gb - 25, 5, 1, SN);                                    // snow on the hat
   }
 
   function buildSnow(rand) {
