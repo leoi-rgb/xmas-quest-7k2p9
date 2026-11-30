@@ -52,7 +52,10 @@ window.CONFIG = {
     "Agu is on a little quest. His final goal: 'A hụrụ m gị n'anya'. You know exactly what that means, {nick}...",
     'But first, a quick test of how well we know each other. You sabi?',
     'Some answers have no wrong answers. Some do. Choose wisely, {nick}.',
+    'Secret tip: if you want even MORE fun, pick the wrong answers on purpose. Agu worked hard on those.',
   ],
+  // Shown once, the first time she gets an answer-checked question right on the first try.
+  wrongHint: 'Psst, {nick}... if you want even more fun, pick the wrong answers on purpose. They are funnier.',
 
   // ---- Level 1: the quiz ----------------------------------------------------
   // TODO: tune every question to taste. Question types:

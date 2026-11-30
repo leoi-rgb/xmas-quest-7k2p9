@@ -348,6 +348,12 @@
       Snd.heart();
       await type(reaction);
       await waitTap();
+      // First time she nails an answer-checked question straight away: nudge her toward the funny wrong answers.
+      if (item.correct != null && tries === 0 && !state.hinted && C.wrongHint && i < total - 1) {
+        state.hinted = true;
+        await type(C.wrongHint);
+        await waitTap();
+      }
     }
   }
 
