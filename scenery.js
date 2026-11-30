@@ -357,7 +357,7 @@ window.Scenery = (() => {
     g.imageSmoothingEnabled = false;
     g.drawImage(oc, dbx - Math.round(4 * BUS_S), Math.round(gy(dbx + 25) + 3 - 21 * BUS_S),Math.round(62 * BUS_S), Math.round(26 * BUS_S));
 
-    // Annie (curly red hair, red dress) and Sandy, out past the lamp post where the YES/no buttons don't cover them.
+    // Annie (big curls, red dress) and Sandy, out past the lamp post where the YES/no buttons don't cover them.
     const ax = Math.floor(W * 0.665);
     annie(g, ax, gy(ax) + 3);
     sandy(g, ax + 13, gy(ax + 13) + 3);
@@ -438,7 +438,7 @@ window.Scenery = (() => {
   }
   const shadow = (g, cx, gb, rx) => { g.fillStyle = 'rgba(40,70,110,0.35)'; g.beginPath(); g.ellipse(cx, gb, rx, 1.6, 0, 0, Math.PI * 2); g.fill(); };
 
-  // Little Orphan Annie: big curly red hair, red dress, white collar. cx = centre, gb = ground.
+  // Annie from the 2014 film: big natural curls, red dress, white collar. cx = centre, gb = ground.
   function annie(g, cx, gb) {
     shadow(g, cx, gb, 7);
     art(g, cx - 5, gb - 17, [
@@ -459,7 +459,7 @@ window.Scenery = (() => {
       '..SS...SS..',
       '..WW...WW..',
       '..BB...BB..',
-    ], { R: '#d2451e', r: '#9c2a12', w: '#f4faff', S: '#f4cfa8', e: '#2a1a12', m: '#c0504d', W: '#ffffff', D: '#e03040', B: '#17120d' });
+    ], { R: '#2e1b12', r: '#150b07', w: '#f4faff', S: '#8d5b3d', e: '#0d0806', m: '#5a2a28', W: '#ffffff', D: '#e03040', B: '#17120d' });
     rc(g, cx - 3, gb - 15, 2, 1, '#f4faff'); rc(g, cx + 2, gb - 14, 1, 1, '#f4faff');   // snowflakes caught in her curls
   }
 
