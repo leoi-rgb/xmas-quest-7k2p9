@@ -145,14 +145,13 @@ window.CONFIG = {
       ],
     },
     {
-      // Culture question 2 (Pidgin).
-      q: "Abi you sabi Pidgin? What does 'Wetin de sup?' mean?",
+      q: 'Where did we first meet?',
       correct: 0,
       options: [
-        { label: "What's up?",          reaction: 'You sabi! Correct. Na wow, {nick}!' },
-        { label: "What's for dinner?",  wrong: 'Hungry again? Abi you no sabi? Try again.' },
-        { label: 'Where are you?',      wrong: 'Dem no ask that one. Try again!' },
-        { label: 'Who is that?',        wrong: 'Chai, no be so. Try again!' },
+        { label: 'The Quad',            reaction: 'THE QUAD! The left grass lawn, right next to Harper Library. Agu was SO nervous.' },
+        { label: 'Reynolds Club',       wrong: 'Nice guess, but no. Try again!' },
+        { label: 'Woodlawn Dining',     wrong: 'Hungry, huh? Not there. Try again!' },
+        { label: 'Regenstein Library',  wrong: 'Too many books, not enough us. Try again!' },
       ],
     },
     {
