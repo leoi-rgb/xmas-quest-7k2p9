@@ -323,7 +323,8 @@
       const item = C.quiz[i];
       const memes = item.kind === 'memes';
       const ly = lyricNode(quizLyric(i));
-      setStage('', ly, el('div', 'qno', `QUESTION ${i + 1} / ${total}`), duo(memes || ly ? 2 : DUO));
+      // The meme cards take lots of room, so with a lyric card the little duo steps out.
+      setStage('', ly, el('div', 'qno', `QUESTION ${i + 1} / ${total}`), memes && ly ? null : duo(memes || ly ? 2 : DUO));
       setTrack(`TRACK ${pad(i + 1)}/${pad(total)}`);
       setShot(`${pad(i + 1)}/${pad(total)}`);
       await type(item.q);
