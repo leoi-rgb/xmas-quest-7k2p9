@@ -200,7 +200,7 @@ window.CONFIG = {
     { text: "There's no such thing like a life that's better than yours", artist: 'J. Cole', at: 1 },
     { text: 'You could be my heaven babyyy', artist: 'Ayra Starr', at: 2 },
     // (A lyric with at: 'parked' stays hidden until you give it a question number.)
-    { text: 'Another banger!', artist: 'Rema', at: 3 },
+    { text: 'Another banger!', artist: 'Rema', at: 'parked' },
     { text: "Everywhere, everything. I wanna love you till we're food for the worms to eat.", artist: 'Noah Kahan', at: 4 },
     { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 5 },
     { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 8 },
@@ -208,7 +208,7 @@ window.CONFIG = {
     { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 10 },
     { text: 'People dey Kelebu from Nigeria to Mozambique (from Naija to Mozambique)', song: 'Kelebu', artist: 'Rema', at: 6 },
     { text: 'You and I stargazing, intertwining souls', song: 'Stargazing', artist: 'Myles Smith', at: 7 },
-    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 'parked' },
+    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 3 },
     { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
     // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
     // { text: '...', song: '...', artist: '...', at: 5 },           // or pin it to question number 5
