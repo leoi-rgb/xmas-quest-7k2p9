@@ -346,3 +346,7 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .slider .ticks .t100 { left: 10%; transform: translateX(-50%); color: var(--gold); }
 .slider .ticks .t1000 { right: 0; }
 .slider.extended .track { box-shadow: 0 0 0 3px var(--gold), 0 8px 14px rgba(0, 0, 0, .5); }
+
+/* ---- Locked finishing option on the memory question ---- */
+.pbtn.opt.locked { opacity: .55; filter: grayscale(1); cursor: default; text-align: center; padding-left: 16px; }
+.pbtn.opt.locked::before { display: none; }

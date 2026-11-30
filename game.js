@@ -153,7 +153,8 @@
         const b = el('button', 'pbtn opt', o.label);
         b.type = 'button';
         b.addEventListener('click', async () => {
-          if (b.disabled || busy) return;
+          if (busy) { advance(); return; }                 // tapping a tile while reading = continue
+          if (b.disabled) return;
           busy = true;
           // Options with a `full` text show it first (tap to continue), then the reply.
           if (o.full) { Snd.select(); await type(o.full, { speed: 20 }); await waitTap(); }
@@ -199,13 +200,18 @@
     return new Promise((resolve) => {
       choices.className = '';
       choices.replaceChildren();
-      let busy = false;
+      let busy = false, endBtn = null, endLabel = '', doneCount = 0;
       const picked = [];
+      const others = item.options.filter((o) => !o.end).length;
       item.options.forEach((o, i) => {
-        const b = el('button', 'pbtn opt', o.label);
+        // The finishing option stays locked until she has tried all the others.
+        const locked = !!o.end && others > 0;
+        const b = el('button', 'pbtn opt' + (locked ? ' locked' : ''), locked ? '??? LOCKED ???' : o.label);
         b.type = 'button';
+        if (locked) { endBtn = b; endLabel = o.label; }
         b.addEventListener('click', async () => {
-          if (busy || b.classList.contains('done')) return;
+          if (busy) { advance(); return; }                 // tapping a tile while reading = continue
+          if (b.classList.contains('done') || b.classList.contains('locked')) return;
           busy = true;
           Snd.select();
           picked.push(i);
@@ -219,7 +225,14 @@
             return;
           }
           b.classList.add('done');
+          doneCount++;
           Snd.heart();
+          if (endBtn && doneCount >= others) {
+            endBtn.classList.remove('locked');
+            endBtn.textContent = endLabel;
+            endBtn.style.animation = 'none'; void endBtn.offsetWidth; endBtn.style.animation = '';
+            Snd.unlockStop();
+          }
           busy = false;
         });
         choices.append(b);
