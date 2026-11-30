@@ -125,12 +125,12 @@ window.CONFIG = {
     },
     {
       q: 'When was our first kiss?',
-      correct: 1,
+      correct: 2,                      // index of 'Oct 9' in the list below (0 = first)
       options: [
-        { label: 'Sept 21', wrong: 'Ouch. Try again, Agu is hurt.' },
-        { label: 'Oct 9',   reaction: 'OCT 9. Core memory unlocked.' },
-        { label: 'Oct 31',  wrong: 'Spooky guess. No.' },
-        { label: 'Nov 14',  wrong: 'Way too late. Rewind!' },
+        { label: 'Mar 3',   wrong: 'Way too early. Ouch, Agu is hurt. Try again!' },
+        { label: 'Jun 21',  wrong: 'Summer? Wrong season, {nick}. Try again!' },
+        { label: 'Oct 9',   reaction: 'OCT 9. Core memory unlocked. And yes, this was the song that was playing.' },
+        { label: 'Dec 25',  wrong: 'Christmas Day? Wishful thinking. Not yet!' },
       ],
     },
     {
@@ -191,6 +191,7 @@ window.CONFIG = {
     { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 8 },
     { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 9 },
     { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 11 },
+    { text: 'You and I stargazing, intertwining souls', song: 'Stargazing', artist: 'Myles Smith', at: 7 },
     { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 10 },
     { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
     // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
