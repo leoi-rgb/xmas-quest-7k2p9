@@ -191,6 +191,7 @@ window.CONFIG = {
     { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 8 },
     { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 9 },
     { text: "Don't wanna see you with, Nobody, nobody, nobodyy", song: 'Nobody', artist: 'DJ Neptune', at: 11 },
+    { text: "Call me any day, I'll be on my way", song: 'Everyday', artist: 'Fireboy DML', at: 10 },
     { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
     // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
     // { text: '...', song: '...', artist: '...', at: 5 },           // or pin it to question number 5
