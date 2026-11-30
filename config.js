@@ -189,6 +189,7 @@ window.CONFIG = {
     { text: 'Everywhere, everything, we love you to with the fruits for the worm to eat', artist: 'Noah Kahan', at: 4 },
     { text: "I think it's so easy to fall in love", artist: 'Olivia Dean', at: 5 },
     { text: "Nakupenda (chu chu chu) me I like e bundaaa (ayiii), bigi soft soft bunda (j'on mo)", artist: 'Davido', at: 8 },
+    { text: 'E fit no dey tomorrow. So I count every second', song: 'Alone', artist: 'Burna Boy', at: 9 },
     { text: 'Me and you never let me go', song: 'Raindance', artist: 'Dave & Tems', at: 'ask' },
     // { text: '...', song: '...', artist: '...', at: 'quiz' },     // fills the next quiz question without one
     // { text: '...', song: '...', artist: '...', at: 5 },           // or pin it to question number 5
