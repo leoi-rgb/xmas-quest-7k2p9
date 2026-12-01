@@ -70,7 +70,7 @@ window.CONFIG = {
       q: "Which artist is Agu's all-time favorite?",
       correct: 0,
       options: [
-        { label: 'J. Cole',        reaction: 'J. COLE! Obviously. Take notes, {nick}.' },
+        { label: 'J. Cole',        reaction: "You know ball, it's COLE worldd, you gett" },
         { label: 'Burna Boy',      wrong: "He is lowk fire but ain't he cancelled naww" },
         { label: 'Drake',          wrong: 'You gotta be kidding abegg oo' },
         { label: 'Kendrick Lamar', wrong: "He's aighttt, not number one tho" },
