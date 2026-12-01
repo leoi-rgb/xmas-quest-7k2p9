@@ -37,10 +37,11 @@ window.CONFIG = {
   story: {
     title: 'OUR STORY',
     pages: [
-      "Once upon a time, say one fine 6'4\" guy (in case you are wondering) from Kilimanjaro, Tanzania, laid his eyes on Lagos' finest...",
-      "...5'9\" (abi?) brown-eyes Igbo girl. And all he fit think of na: A hụrụ m gị n'anya.",
-      "Time flew, but him love no fly. (How be dat possible naw?) Always dey time am: when and how to ask her out.",
-      "Now Christmas dey around the corner. (Somebody's fav holiday.) Time for nice hot chocolate. (Fav too, abi?) The aesthetic, the music, the whole idea of am.",
+      "Once upon a time, say one fine 5'9\" guy from the foot of Kili, Tanzania, laid his eyes on the one and only Lagos' finest...",
+      "...5'3\" brown-eyes Igbo girl. And all he na fit think of is: wow, A hụrụ m gị n'anya.",
+      "With time they got close, abi? (Friends to lovers need a place to start, you sabi.)",
+      "Then time flew, but him love no fly. (How be dat possible nau?) For long he waited: when and how to ask her out.",
+      "Now Christmas dey around the corner. (Somebody's fav holiday.) Time for nice hot chocolate. (Fav too, abi?) The aesthetic, the music, cozy socks and all dat.",
       "So Agu cook one mini quiz, to see if una compatible, or extra compatible, or even extremely compatible.",
       "Turn the page, {name}. Make we see wetin go happen.",
     ],
