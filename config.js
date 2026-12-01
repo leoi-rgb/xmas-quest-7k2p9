@@ -149,7 +149,7 @@ window.CONFIG = {
       ],
     },
     {
-      q: 'When was our first kiss?',
+      q: 'When was our first kiss? 🙈',
       correct: 2,                      // index of 'Oct 9' in the list below (0 = first)
       options: [
         { label: 'Mar 3',   wrong: 'Way too early. Ouch, Agu is hurt. Try again!' },

@@ -57,6 +57,7 @@
   function typeInto(node, raw, { speed = 26 } = {}) {
     stopTyping();
     const text = fill(raw);
+    const chars = Array.from(text);   // whole characters, so an emoji is never typed in half
     const isPlayer = node === dlg.text;
     node.textContent = '';
     if (isPlayer) { dlg.box.hidden = false; dlg.next.style.visibility = 'hidden'; dlg.box.classList.remove('ready'); dlg.bar.style.width = '0%'; }
@@ -68,11 +69,11 @@
       dlg.skip = done;
       const step = () => {
         i++;
-        node.textContent = text.slice(0, i);
-        if (isPlayer) dlg.bar.style.width = (i / text.length * 100) + '%';
-        if (text[i - 1] !== ' ' && i % 3 === 0) Snd.blip();
-        if (i >= text.length) { done(); return; }
-        dlg.timer = setTimeout(step, /[.,!?]/.test(text[i - 1]) ? speed * 6 : speed);
+        node.textContent = chars.slice(0, i).join('');
+        if (isPlayer) dlg.bar.style.width = (i / chars.length * 100) + '%';
+        if (chars[i - 1] !== ' ' && i % 3 === 0) Snd.blip();
+        if (i >= chars.length) { done(); return; }
+        dlg.timer = setTimeout(step, /[.,!?]/.test(chars[i - 1]) ? speed * 6 : speed);
       };
       step();
     });
