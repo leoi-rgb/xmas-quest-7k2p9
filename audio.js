@@ -39,6 +39,12 @@ window.Sound = (() => {
     dodge()  { tone(300, 0.14, { type: 'sawtooth', vol: 0.04, slide: 420 }); },
     level()  { seq([392, 523, 659, 784], 0.1); },
     win()    { seq([523, 659, 784, 1047, 784, 1047, 1319], 0.11, { type: 'square', vol: 0.05 }); },
+    // A tired, creaking groan: used when the compatibility scale is overloaded.
+    groan() {
+      tone(240, 1.1, { type: 'sawtooth', vol: 0.04, slide: -170 });
+      tone(180, 1.2, { type: 'square', vol: 0.025, slide: -120, at: 0.15 });
+      [0.1, 0.45, 0.8].forEach((t) => tone(95 + Math.random() * 30, 0.1, { type: 'square', vol: 0.03, at: t }));
+    },
     shutter() {
       if (!ctx || !on) return;
       const len = Math.floor(ctx.sampleRate * 0.09), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);

@@ -479,7 +479,11 @@
         num.classList.add('huge');
         fillBar.classList.add('overflow');
         flash(); Fx.burst(170); Snd.win();
-        await sleep(reduced ? 100 : 1200);
+        // The scale cannot take it: it creaks, then sags down on the right as if overloaded.
+        await sleep(reduced ? 100 : 500);
+        slider.classList.add('overloaded');
+        Snd.groan();
+        await sleep(reduced ? 100 : 1900);
         resolve();
       }
 

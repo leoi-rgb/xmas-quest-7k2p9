@@ -366,3 +366,17 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
   50%  { box-shadow: 0 0 0 2px #3a1230, inset 0 0 0 2px #ffd23f, inset 0 0 22px rgba(255, 210, 63, .35); }
   100% { box-shadow: 0 0 0 2px #3a1230, inset 0 0 0 2px #1f4d5f, inset 0 0 22px rgba(80, 200, 230, .22); }
 }
+
+/* ---- Overloaded scale: at 1,000% it sags down on the right like a weighing scale under too much weight ---- */
+.slider.overloaded { transform-origin: 0% 50%; transform: rotate(11deg); animation: overload 1.6s steps(16) forwards; }
+@keyframes overload {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(-2deg); }
+  22%  { transform: rotate(1.5deg); }
+  34%  { transform: rotate(-1deg); }
+  50%  { transform: rotate(5deg); }
+  70%  { transform: rotate(9deg); }
+  85%  { transform: rotate(12.5deg); }
+  100% { transform: rotate(11deg); }
+}
+.slider.overloaded .thumb { transform: translateY(8px) rotate(-11deg); transition: transform .6s steps(6); }
