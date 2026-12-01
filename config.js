@@ -103,7 +103,7 @@ window.CONFIG = {
       options: [
         { label: 'Euro Summer',
           full: 'Euro Summer, Ofc for his love of art, architecture and history.',
-          wrong: 'Nah this is so wrong, no euro summer nooo' },
+          wrong: 'Oh nooo, maybe, but naaah' },
         { label: 'Naija, Lagos',
           full: "Naija - Lagos, wants Mars to show him her home sweet home that she'll never shut up about.",
           reaction: 'Yessirr, you got this one hahahah' },
